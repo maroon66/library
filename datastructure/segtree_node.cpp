@@ -23,6 +23,13 @@ struct MaxNode{
 		return MaxNode(max(a.v,b.v));
 	}
 };
+//AGC079C
+segtree<MaxNode> maxseg_indexed(vi a){
+	int n=si(a);
+	vc<pi> ini(n);
+	rep(i,n)ini[i]=pi(a[i],i);
+	return segtree<MaxNode>(ini);
+}
 
 struct MinNode{
 	pi v;
@@ -32,6 +39,13 @@ struct MinNode{
 		return MinNode(min(a.v,b.v));
 	}
 };
+//AGC079C
+segtree<MinNode> minseg_indexed(vi a){
+	int n=si(a);
+	vc<pi> ini(n);
+	rep(i,n)ini[i]=pi(a[i],i);
+	return segtree<MinNode>(ini);
+}
 
 template<class t>
 struct SumNode{
