@@ -21,6 +21,15 @@ struct FastSet {
 	void fillzero(){
 		for(auto&vs:seg)fill(all(vs),ull(0));
 	}
+	void fillone(){
+		int s=n;
+		rep(lv,lg){
+			int p=s/B,q=s%B;
+			rep(i,p)seg[lv][i]=ull(-1);
+			if(q)seg[lv][p]=umask(q);
+			s=(s+B-1)/B;
+		}
+	}
 	bool operator[](int i) const {
 		return (seg[0][i / B] >> (i % B) & 1) != 0;
 	}
@@ -91,7 +100,7 @@ struct mexgetter{
 	vi cnt;
 	FastSet fs;
 	//m 未満の値しか来ない
-	mexgetter(int m_):m(m_),cnt(m),fs(m,-1){}
+	mexgetter(int m_):m(m_),cnt(m){fs.fillone();}
 	void add(int v){
 		assert(inc(0,v,m-1));
 		cnt[v]++;
